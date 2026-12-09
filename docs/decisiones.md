@@ -224,3 +224,18 @@ cookies ni datos personales, solo para saber cuánta gente usa la página.
   sitio tocaltepetl.org, compartido con camiones; se separa por host).
 - Se avisa en el pie de la página y en el README.
 - Para quitarlo basta borrar esa línea de `<script>`.
+
+## Buscadores: sitemap, robots y canonical (2026-12-08)
+- El sitio no aparecía en buscadores: no había `sitemap.xml` ni
+  `<link rel="canonical">`. Se agregan `public/robots.txt` (permite todo menos
+  `/api/` y apunta al sitemap), `public/sitemap.xml` y el canonical en
+  `public/index.html` (igual que `og:url`).
+- El sitemap solo lleva la portada: las vistas por sitio son fragmentos
+  (`#sitio-…`) de la misma página, no URLs propias, y los buscadores ignoran el
+  fragmento. Si algún día hay páginas por sitio, conviene generar el sitemap
+  desde `config/sitios.json`.
+- El Worker solo atiende `/api/*` primero (`run_worker_first`), así que
+  `robots.txt` y `sitemap.xml` se sirven como archivos estáticos. Cloudflare
+  antepone sus comentarios de «content signals» al `robots.txt`.
+- El alta en Google Search Console y Bing Webmaster Tools la hace el
+  mantenedor con su cuenta (propiedad de dominio `tocaltepetl.org`).
